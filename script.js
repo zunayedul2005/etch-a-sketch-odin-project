@@ -35,10 +35,12 @@ function getRandomColour(){
 
 }
 container.addEventListener("mouseover", (e)=>{
+    
     if(e.target.matches(".grid-square")){
+        if(!e.target.style.backgroundColor){
         e.target.style.backgroundColor = getRandomColour();
-    }
-})
+    }}
+} );
 
 createGrid(16);
 
