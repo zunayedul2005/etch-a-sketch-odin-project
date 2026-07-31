@@ -16,6 +16,9 @@ function createGrid(squaresperside){
         square.style.width = `calc(100% / ${squaresperside})`;
         square.style.height = `calc(100% / ${squaresperside})`;
 
+        //add opacity memory
+        square.dataset.opacity = "0";
+
         container.appendChild(square);
     }
 
@@ -39,8 +42,19 @@ container.addEventListener("mouseover", (e)=>{
     if(e.target.matches(".grid-square")){
         if(!e.target.style.backgroundColor){
         e.target.style.backgroundColor = getRandomColour();
-    }}
-} );
+    }
+
+    let currentOpacity = parseFloat( e.target.dataset.opacity || 0);
+    if(currentOpacity<1) {
+        currentOpacity += 0.1;
+
+        e.target.dataset.opacity = currentOpacity;
+        e.target.style.opacity = currentOpacity;
+    }
+
+
+ } 
+});
 
 createGrid(16);
 
@@ -68,5 +82,6 @@ function  reset(){
     allSquares.forEach( (square) => {
         square.style.backgroundColor ="";
         square.style.opacity = "";
+        square.dataset.opacity = "0";
     })
 }
